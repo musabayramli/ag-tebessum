@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* ---------- Rəng tokenləri (açıq/tünd rejim burada dəyişir) ---------- */
+:root{--bg:#f1f6f5;--surface:#fff;--ink:#0b2f3a;--muted:#48646b;--brand:#0b4d5c;--aqua:#6fd3c8;--line:#d3e2e0;--on-brand:#eaf8f6;--shadow:0 24px 50px -28px rgba(5,40,50,.5);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071e25;--surface:#0e2c35;--ink:#e6f4f2;--muted:#9bb8bc;--brand:#6fd3c8;--aqua:#0b4d5c;--line:#1e414b;--on-brand:#06242b;--shadow:0 24px 50px -28px #000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071e25;--surface:#0e2c35;--ink:#e6f4f2;--muted:#9bb8bc;--brand:#6fd3c8;--aqua:#0b4d5c;--line:#1e414b;--on-brand:#06242b;--shadow:0 24px 50px -28px #000;color-scheme:dark}
+
+/* ---------- Tailwind tema: bg-bg, text-ink, border-line, font-display, animate-run və s. ---------- */
+@theme inline{
+  --color-bg:var(--bg);--color-surface:var(--surface);--color-ink:var(--ink);--color-muted:var(--muted);
+  --color-brand:var(--brand);--color-aqua:var(--aqua);--color-line:var(--line);--color-on-brand:var(--on-brand);
+  --color-sun:#f5c451;
+  --font-display:"Bricolage Grotesque",Georgia,serif;
+  --font-sans:"Instrument Sans",system-ui,sans-serif;
+  --shadow-soft:var(--shadow);
+  --animate-morph:morph 14s ease-in-out infinite alternate;
+  --animate-spin-slow:spin 40s linear infinite;
+  --animate-bob:bob 6s ease-in-out infinite;
+  --animate-rise:rise .8s cubic-bezier(.2,.7,.2,1) both;
+  --animate-run:run 50s linear infinite;
+  --animate-fill:fill linear forwards;
+}
+@keyframes morph{to{border-radius:60% 40% 55% 45%/40% 58% 42% 60%}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@layer base{
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{@apply bg-bg font-sans text-[17px] leading-relaxed text-ink antialiased transition-colors duration-300}
+  h1,h2,h3{@apply font-display leading-[1.05] tracking-[-.025em]}
+  :focus-visible{@apply rounded-lg outline-3 outline-offset-3 outline-sun}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
