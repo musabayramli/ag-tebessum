@@ -10,7 +10,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 import { CLINIC, LINKS } from "../data.js";
-import { wrap, btn, iconBtn } from "../ui.js";
+import { wrap, btnSm, iconBtn } from "../ui.js";
 
 export default function Navbar({ dark, onToggleTheme }) {
   const [open, setOpen] = useState(false);
@@ -113,12 +113,7 @@ export default function Navbar({ dark, onToggleTheme }) {
             <Icon icon={dark ? faSun : faMoon} />
           </button>
 
-          <a
-            className={`${btn} hidden lg:inline-flex`}
-            href="#elaqe"
-          >
-            Qəbula yazıl
-          </a>
+         <a className={`${btnSm} hidden sm:inline-flex`} href="#elaqe">Qəbula yazıl</a>
 
           <button
             className={`${iconBtn} lg:hidden`}
